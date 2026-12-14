@@ -1,0 +1,19 @@
+{
+  "_note": "参数区间取自公开文献(见 sources);模型简化,非全流程;结论为量级示意。",
+  "_benchmark": "铁-空气长时储能部署中(Form Energy 2026)；铝/铁供热未成产业",
+  "_ranges": [
+    "reduction_eff",
+    "metal_cost"
+  ],
+  "unit": "EUR/kWh_th",
+  "seed": 20261214,
+  "n_monte": 5000,
+  "reduction_eff": {
+    "min": 0.4,
+    "max": 0.7
+  },
+  "metal_cost": {
+    "min": 0.02,
+    "max": 0.08
+  }
+}

@@ -1,0 +1,129 @@
+{
+  "$schema": "https://github.com/yimeng2026/evidence-schema/blob/main/schemas/evidence-record.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "PETRO-METAL-LCOE-0001",
+  "title": "金属燃料闭环 可复算脚手架 + 独立复算",
+  "subject": "固定种子+文献参数下模型运行并经 Halton 独立复算是否容差内一致",
+  "level": "numerically_reproduced",
+  "levelClaim": {
+    "permits": [
+      "该脚手架真实运行且独立数值法在容差内复现 p50"
+    ],
+    "forbids": [
+      "数值为真实产业值",
+      "参数一手装置",
+      "可推广规模",
+      "外部方已验证"
+    ]
+  },
+  "synthetic": false,
+  "basis": "python 真实执行 tools/metal_lcoe.py 与 tools/repro_independent.py;源码/输出哈希登记;参数取文献区间。",
+  "claims": [
+    {
+      "id": "C1",
+      "text": "模型运行并产出分布",
+      "status": "supported",
+      "evidenceRefs": [
+        "MC-1"
+      ]
+    },
+    {
+      "id": "C2",
+      "text": "Halton 独立复算与原 MC p50 一致",
+      "status": "supported",
+      "evidenceRefs": [
+        "RP-1"
+      ]
+    },
+    {
+      "id": "C3",
+      "text": "该值代表真实工业数值",
+      "status": "refuted",
+      "evidenceRefs": []
+    }
+  ],
+  "scope": {
+    "domain": "金属燃料闭环",
+    "validWithin": "文献参数+固定种子;简化单段模型",
+    "excluded": [
+      "一手装置数据",
+      "工业规模",
+      "全流程",
+      "外部验证"
+    ]
+  },
+  "attestation": {
+    "kind": "machine_receipt",
+    "attester": "petro self-run",
+    "at": "2026-12-14T19:02:04Z",
+    "note": "本地真实执行;同作者第二实现,非外部方"
+  },
+  "machineCheck": {
+    "id": "MC-1",
+    "tool": "python",
+    "version": "3.14.5",
+    "command": "python tools/metal_lcoe.py",
+    "workingDirectory": "petro-metal-fuel",
+    "sourceSha256": "40eb95977e6f91dc90e996c7d42fe2002713fdc1a05a205170b3d40d5b452baa",
+    "receiptSha256": "671872a4ad0efe729ed962709fdad74d2c22f40264f4c7ce34d5aff1e5d1aaf6",
+    "receiptPayload": {
+      "exitCode": 0,
+      "result": {
+        "p10": 0.068,
+        "p50": 0.111,
+        "p90": 0.165,
+        "mean": 0.114,
+        "unit": "EUR/kWh_th",
+        "benchmark": "铁-空气长时储能部署中(Form Energy 2026)；铝/铁供热未成产业"
+      }
+    },
+    "attested": false,
+    "axioms": [],
+    "dependencies": []
+  },
+  "reproduction": {
+    "id": "RP-1",
+    "inputSha256": "d8c1688eb68bfe54ee935fe419f2a1edd3024a4d64deb9b7e4a5c7f34d9a085e",
+    "outputSha256": "826fed8783f52744c9e86feb83deeb0021d84ba4b3ff3f215f4a1e456897c375",
+    "deterministic": true,
+    "environment": "python 3.14.5, stdlib only",
+    "command": "python tools/repro_independent.py",
+    "tolerance": "p50 相对偏差 ≤ 5%%",
+    "original_p50": 0.111,
+    "independent_p50": 0.111,
+    "rel_dev": 0.0,
+    "method": "Halton 低差异 vs 伪随机蒙特卡洛"
+  },
+  "sources": [
+    {
+      "label": "Form Energy 铁空气",
+      "locator": "https://formenergy.com",
+      "tier": "official_artifact"
+    }
+  ],
+  "limitations": [
+    "简化单段模型,非全流程",
+    "参数为文献区间非一手装置",
+    "独立复算为同作者第二实现(Halton),非外部方",
+    "未迁移 BioSTEAM/PyPSA/Cantera(PyPI 不可达)"
+  ],
+  "counterexamples": [
+    "把 p50 当真实产业值即为越界(SID-F8)"
+  ],
+  "nextAction": "外部独立方(异作者/异环境)复现 → 升 externally_validated",
+  "history": [
+    {
+      "at": "2026-12-14T19:02:04Z",
+      "action": "create",
+      "detail": "模型+独立复算,level=numerically_reproduced"
+    }
+  ],
+  "links": {
+    "upstream": "https://github.com/yimeng2026/petro-registry"
+  },
+  "tags": [
+    "petro",
+    "numerically_reproduced",
+    "petro-metal-fuel"
+  ]
+}
